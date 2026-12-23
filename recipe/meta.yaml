@@ -1,4 +1,4 @@
-{% set version = "1.52" %}
+{% set version = "1.53" %}
 {% set posix = 'm2-' if win else '' %}
 
 package:
@@ -9,10 +9,10 @@ source:
   url:
     - {{ cran_mirror }}/src/contrib/knitr_{{ version }}.tar.gz
     - {{ cran_mirror }}/src/contrib/Archive/knitr/knitr_{{ version }}.tar.gz
-  sha256: bdd66a02dfba08a4c644b38a6ae08f6ba915c16d6b6ab6a188ec193c35905ff2
+  sha256: 4459c616657f51d0aae4cba68d0e78fcc2b700c5749725a4f59bd7102af5a323
 
 build:
-  number: 1
+  number: 0
   noarch: generic
   rpaths:
     - lib/R/lib/
@@ -24,13 +24,13 @@ requirements:
     - cross-r-base {{ r_base }}    # [build_platform != target_platform]
   host:
     - r-base
-    - r-evaluate >=0.15
+    - r-evaluate >=1.0.0
     - r-highr >=0.11
     - r-xfun >=0.52
     - r-yaml >=2.1.19
   run:
     - r-base
-    - r-evaluate >=0.15
+    - r-evaluate >=1.0.0
     - r-highr >=0.11
     - r-xfun >=0.52
     - r-yaml >=2.1.19
